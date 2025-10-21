@@ -1796,10 +1796,6 @@ class GenericInvestmentStorageBlock(ScalarBlock):
             )
 
         def _power_coupled(block):
-            """
-            Rule definition for constraint to connect the input power
-            and output power
-            """
             for n in self.INVEST_REL_IN_OUT:
                 for p in m.PERIODS:
                     expr = (
@@ -1808,6 +1804,10 @@ class GenericInvestmentStorageBlock(ScalarBlock):
                         m.InvestmentFlowBlock.total[i[n], n, p]
                     )
                     self.power_coupled.add((n, p), expr)
+            """
+            Rule definition for constraint to connect the input power
+            and output power
+            """
 
         self.power_coupled = Constraint(
             self.INVEST_REL_IN_OUT, m.PERIODS, noruleinit=True
